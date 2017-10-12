@@ -10,11 +10,11 @@ This page contains example implementations of `autolite`.
 
 A job queue is a list of tasks, executed once in the order submitted. The design with `autolite` is to have a main parent task which specify the schedule and system pool. All "jobs" shall be child-tasks inheriting schedule and conditions from the parent, executing specified command only once. Child tasks shall acquire a logical resource for locking.
 
-### CLI
+## CLI
 
 For example, creating continuous queue of jobs on a system:
 
-#### 1. Parent Task: 
+### 1. Parent Task: 
 
 ```
 autolite task create job-queue --continuous --condition "-n `autolite task read job-queue -r | grep resouece:<system>`" --command "./daily-setup"
@@ -23,7 +23,7 @@ autolite task create job-queue --continuous --condition "-n `autolite task read 
 * `--condition` is defined by free systems, which will subsequently be inherited by the child-tasks.
 * `--command` is defined to run every time there is available system, and perform daily setup (_i.e._, pull latest from git).
 
-#### 2. for each Job: 
+### 2. for each Job: 
 
 ```
 autolite task create 1st-job --inherit job-queue --command "./1st-job-exe" --once

@@ -17,7 +17,7 @@ For example, creating continuous queue of jobs on a system:
 ### 1. Parent Task: 
 
 ```
-autolite task create job-queue --continuous --condition "-n `autolite task read job-queue -r | grep resouece:<system>`" --command "./daily-setup"
+autolite task create job-queue --continuous --condition '-z `autolite task read job-queue -r | grep resource:<system>`' --command "./daily-setup"
 ```
 * `--continuous` is set so this task would run every minute.
 * `--condition` is defined by free systems, which will subsequently be inherited by the child-tasks.
@@ -31,8 +31,30 @@ autolite task create 2nd-job --inherit job-queue --command "./2nd-job-exe" --onc
 ...
 ```
 * `--inherit` **\[WIP\]** specifies the name of the parent task, set the parentage and copies parent's attributes.
-* `--command` overrides parent's command with specific task command`. Every autolite `<exe>` receives the task's name as named arg `task=<name>`, added to args specified by user. This `<exe>` needs initally to: `autolite task <name> acquire <system>` **\[WIP\]**, so other tasks won't interrupt. Reaource shall be released on task end.
+* `--command` overrides parent's command with specific task command. Every autolite `<exe>` receives the task's name as named arg `task=<name>`, added to args specified by user. This `<exe>` needs initally to: `autolite task <name> acquire <system>` **\[WIP\]**, so other tasks won't interrupt. Reaource shall be released on task end.
 * `--once` **\[WIP\]** is set so this task would run only if it never ran before (LAST is empty).
+
+### 3. Enhancement for System Pool
+
+In many use-cases there is need for paralleling the queue, to gain speed. This sometimes is refereed as "Herd Mode". For this purpose, parent task need to define it's condition in regard of multiple systems and, child tasks need to choose from the current released systems.
+* `export JOB_QUEUE_SYSTEMS="sys1 sys2 ... sysN"`
+* `... create job-queue --condition '-n "./released-systems job-queue $JOB_QUEUE_SYSTEMS"' ...` where **./released-systems** is:
+```
+name=$1 ; shift 1
+sys=$1
+while -n "$sys"
+    any="$any resources:$sys"
+    shift 1 ; sys=$1
+do
+    if [ -z "autolite task read $name -r | grep resource:$sys" ]
+    then
+        released="$released $sys"
+    fi
+    sys=$1 ; shift 1
+done
+echo $released
+```
+* `... create Nth-job ... --command './Nth-job-exe "./released-systems $JOB_QUEUE_SYSTEMS"' ...`
 
 
 

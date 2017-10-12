@@ -13,7 +13,9 @@ A job queue is a list of tasks, executed once and in the order submitted. The de
 ### CLI
 
 For example, creating continuous queue of jobs:
-1. Parent Task: 
+
+#### 1. Parent Task: 
+
 ```
 autolite task create job-queue --continuous --condition "-n `./get-free-systems`" --command "./daily-setup"
 ```
@@ -21,7 +23,8 @@ autolite task create job-queue --continuous --condition "-n `./get-free-systems`
 * `--condition` is defined by free systems, which will subsequently be inherited by the child-tasks.
 * `--command` is defined to run every time there is available system, and perform daily setup (_i.e._, pull latest from git).
 
-2. for-each Job: 
+#### 2. for each Job: 
+
 ```
 autolite task create 1st-job --inherit job-queue --command "./select-system && ./1st-job-exe" --once
 autolite task create 2nd-job --inherit job-queue --command "./select-system && ./2nd-job-exe" --once

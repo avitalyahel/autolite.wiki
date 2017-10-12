@@ -12,7 +12,7 @@ A job queue is a list of tasks, executed once in the order submitted. The design
 
 ### CLI
 
-For example, creating continuous queue of jobs:
+For example, creating continuous queue of jobs on a system:
 
 #### 1. Parent Task: 
 
@@ -26,8 +26,8 @@ autolite task create job-queue --continuous --condition "-n `autolite task read 
 #### 2. for each Job: 
 
 ```
-autolite task create 1st-job --inherit job-queue --command "./1st-job-exe `./choose-system`" --once
-autolite task create 2nd-job --inherit job-queue --command "./2nd-job-exe `./choose-system`" --once
+autolite task create 1st-job --inherit job-queue --command "./1st-job-exe" --once
+autolite task create 2nd-job --inherit job-queue --command "./2nd-job-exe" --once
 ...
 ```
 * `--inherit` **\[WIP\]** specifies the name of the parent task, set the parentage and copies parent's attributes.

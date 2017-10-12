@@ -2,7 +2,7 @@
 
 This page contains example implementations of `autolite`.
 
-1. [Job Queue](#1.-Job-Queue-(In Design))
+1. [Job Queue](#1.-Job-Queue-(In-Design))
 
 ***
 

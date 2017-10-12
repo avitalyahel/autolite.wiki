@@ -41,16 +41,13 @@ In many use-cases there is need for paralleling the queue, to gain speed. This s
 * `... create job-queue --condition '-n "./released-systems job-queue $JOB_QUEUE_SYSTEMS"' ...` where **./released-systems** is:
 ```
 name=$1 ; shift 1
+children="autolite task read $name -r"
 sys=$1
 while -n "$sys"
-    any="$any resources:$sys"
-    shift 1 ; sys=$1
 do
-    if [ -z "autolite task read $name -r | grep resource:$sys" ]
+    if [ -z "`echo $children | grep $sys`" ]
     then
         released="$released $sys"
-    fi
-    sys=$1 ; shift 1
 done
 echo $released
 ```

@@ -1,3 +1,5 @@
 # Welcome to the autolite wiki!
 
-* Cook Book
+## Content
+
+### 1. [[Cook Book|Cook Book]]

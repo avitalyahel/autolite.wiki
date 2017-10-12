@@ -52,7 +52,7 @@ do
 done
 echo $released
 ```
-* `... create Nth-job ... --command './Nth-job-exe "./released-systems $JOB_QUEUE_SYSTEMS"' ...`
+* `... create Nth-job ... --command './Nth-job-exe "./released-systems job-queue $JOB_QUEUE_SYSTEMS"' ...`
 
 
 

@@ -38,21 +38,8 @@ autolite task create 2nd-job --inherit job-queue --command "./2nd-job-exe" --onc
 
 In many cases there is need for paralleling the queue, to gain speed. This sometimes is refereed as "Herd Mode". For this purpose, parent task need to define it's condition in regard of multiple systems and, child tasks need to choose from the current released systems.
 * `export JOB_QUEUE_SYSTEMS="sys1 sys2 ... sysN"`
-* `... create job-queue --condition '-n "./released-systems job-queue $JOB_QUEUE_SYSTEMS"' ...` where **./released-systems** is:
-```
-name=$1 ; shift 1
-children="autolite task read $name -r"
-sys=$1
-while -n "$sys"
-do
-    if [ -z "`echo $children | grep $sys`" ]
-    then
-        released="$released $sys"
-    fi
-done
-echo $released
-```
-* `... create Nth-job ... --command './Nth-job-exe "./released-systems job-queue $JOB_QUEUE_SYSTEMS"' ...`
+* `... create job-queue --condition '-n "autolite task read job-queue -r --released $JOB_QUEUE_SYSTEMS"' ...` **\[WIP\]**
+* `... create Nth-job ... --command './Nth-job-exe "autolite task read job-queue -r --released $JOB_QUEUE_SYSTEMS | head -1"' ...`
 
 
 

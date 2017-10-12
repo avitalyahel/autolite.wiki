@@ -30,9 +30,9 @@ autolite task create 1st-job --inherit job-queue --command "./select-system && .
 autolite task create 2nd-job --inherit job-queue --command "./select-system && ./2nd-job-exe" --once
 ...
 ```
-* `--inherit` specifies the name of the parent task, set the parentage and copies parent's attributes.
+* `--inherit` **\[WIP\]** specifies the name of the parent task, set the parentage and copies parent's attributes.
 * `--command` overrides parent's command with specific task command, including `./select-system` on which child-task's `exe` will run.
-* `--once` is set so this task would run only if it never ran before (LAST is empty).
+* `--once` **\[WIP\]** is set so this task would run only if it never ran before (LAST is empty).
 
 
 

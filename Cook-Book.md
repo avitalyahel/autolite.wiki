@@ -1,6 +1,6 @@
 # Content
 
-This page contains example implementations of `autolite` use-cases.
+This page contains example implementations of `autolite`.
 
 1. [Job Queue](#1.-Job-Queue-(WIP))
 

@@ -17,7 +17,7 @@ For example, creating continuous queue of jobs:
 #### 1. Parent Task: 
 
 ```
-autolite task create job-queue --continuous --condition "-n `./free-systems`" --command "./daily-setup"
+autolite task create job-queue --continuous --condition "-n `autolite task read job-queue -r | grep resouece:<system>`" --command "./daily-setup"
 ```
 * `--continuous` is set so this task would run every minute.
 * `--condition` is defined by free systems, which will subsequently be inherited by the child-tasks.
@@ -31,7 +31,7 @@ autolite task create 2nd-job --inherit job-queue --command "./2nd-job-exe `./cho
 ...
 ```
 * `--inherit` **\[WIP\]** specifies the name of the parent task, set the parentage and copies parent's attributes.
-* `--command` overrides parent's command with specific task command, including `./choose-system` on which child-task's `exe` will run. Every autolite `<exe>` receives the task's name as named arg `task=<name>`, added to args specified by user. This `<exe>` need also to: `autolite task <name> acquire <system>` **\[WIP\]**, so other tasks won't interrupt.
+* `--command` overrides parent's command with specific task command, including `./choose-system` on which child-task's `exe` will run. Every autolite `<exe>` receives the task's name as named arg `task=<name>`, added to args specified by user. This `<exe>` needs initally to: `autolite task <name> acquire <system>` **\[WIP\]**, so other tasks won't interrupt. Reaource shall be released on task end.
 * `--once` **\[WIP\]** is set so this task would run only if it never ran before (LAST is empty).
 
 

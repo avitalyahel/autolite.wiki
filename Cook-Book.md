@@ -36,7 +36,7 @@ autolite task create 2nd-job --inherit job-queue --command "./2nd-job-exe" --onc
 
 ### 3. Enhancement for System Pool
 
-In many use-cases there is need for paralleling the queue, to gain speed. This sometimes is refereed as "Herd Mode". For this purpose, parent task need to define it's condition in regard of multiple systems and, child tasks need to choose from the current released systems.
+In many cases there is need for paralleling the queue, to gain speed. This sometimes is refereed as "Herd Mode". For this purpose, parent task need to define it's condition in regard of multiple systems and, child tasks need to choose from the current released systems.
 * `export JOB_QUEUE_SYSTEMS="sys1 sys2 ... sysN"`
 * `... create job-queue --condition '-n "./released-systems job-queue $JOB_QUEUE_SYSTEMS"' ...` where **./released-systems** is:
 ```

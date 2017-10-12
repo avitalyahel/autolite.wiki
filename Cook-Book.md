@@ -24,7 +24,7 @@ autolite task create job-queue --continuous --condition "-n `./get-free-systems`
 2. for-each Job: 
 ```
 autolite task create 1st-job --inherit job-queue --command "./select-system && ./1st-job-exe" --once
-autolite task create 2nd-job --inherit job-queue --command "./select-system && ./1st-job-exe" --once
+autolite task create 2nd-job --inherit job-queue --command "./select-system && ./2nd-job-exe" --once
 ...
 ```
 * `--inherit` specifies the name of the parent task, set the parentage and copies parent's attributes.

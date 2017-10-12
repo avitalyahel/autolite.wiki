@@ -48,6 +48,7 @@ do
     if [ -z "`echo $children | grep $sys`" ]
     then
         released="$released $sys"
+    fi
 done
 echo $released
 ```

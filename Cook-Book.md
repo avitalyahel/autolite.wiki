@@ -5,7 +5,7 @@ This page contains example implementations of `autolite`.
 1. [Daily Regression](#1.-Daily-Regression-(In-Design))
 2. [Job Queue](#2.-Job-Queue-(In-Design))
 
-***
+_________________________________________________________
 
 # 1. Daily Regression (In Design)
 
@@ -14,10 +14,9 @@ In daily regression we have a set of tests running regularly every day. As an au
 ## CLI
 
 ### 1. Parent Task
-
 ```
 autolite task create Daily-Regression --daily --condition '-n "autolite task read job-queue --recursive --not-acquiring `autolite system list -1 | xargs`"' --command "./daily-setup"
-``` 
+```
 * `--daily ` is set so this task would run every midnight.
 * `--condition` is set to non-acquired systems, which will subsequently be inherited by the child-tasks.
 * `--command` is defined to perform initial setup (_e.g._, get latest release).
@@ -29,6 +28,8 @@ autolite task create 2nd-daily --inherit Daily-Regression --command "./2nd-daily
 ```
 * `--inherit` **\[WIP\]** specifies the name of the parent task, set the parentage and copies parent's attributes.
 * `--command` overrides parent's command with specific task command. Every autolite `<exe>` receives the task's name as named arg `task=<name>`, added to args specified by user. This `<exe>` needs initally to: `autolite task <name> acquire <system>` **\[WIP\]**, so other tasks won't interrupt. Reaource shall be released on task end.
+
+_________________________________________________________
 
 # 2. Job Queue (In Design)
 

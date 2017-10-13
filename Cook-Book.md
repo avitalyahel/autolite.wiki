@@ -17,7 +17,7 @@ For example, creating continuous queue of jobs on a system:
 ### 1. Parent Task: 
 
 ```
-autolite task create job-queue --continuous --condition '-z `autolite task read job-queue -r | grep resource:<system>`' --command "./daily-setup"
+autolite task create job-queue --continuous --condition '-z `autolite task read job-queue --recursive | grep resource:<system>`' --command "./daily-setup"
 ```
 * `--continuous` is set so this task would run every minute.
 * `--condition` is defined by free systems, which will subsequently be inherited by the child-tasks.
@@ -36,10 +36,16 @@ autolite task create 2nd-job --inherit job-queue --command "./2nd-job-exe" --onc
 
 ### 3. Enhancement for System Pool
 
-In many cases there is need for paralleling the queue, to gain speed. This sometimes is refereed as "Herd Mode". For this purpose, parent task need to define it's condition in regard of multiple systems and, child tasks need to choose from the current released systems.
-* `export JOB_QUEUE_SYSTEMS="sys1 sys2 ... sysN"`
-* `... create job-queue --condition '-n "autolite task read job-queue -r --released $JOB_QUEUE_SYSTEMS"' ...` **\[WIP\]**
-* `... create Nth-job ... --command './Nth-job-exe "autolite task read job-queue -r --released $JOB_QUEUE_SYSTEMS | head -1"' ...`
+Many cases require paralleling the queue to gain speed (sometimes refereed as "Herd Mode"). Recommended implementation is to regard the entire system list as the pool; for multiple pools use multiple Db's. 
+
+1. Parent task defines it's condition in regard to listed systems:
+```
+... task create job-queue --condition '-n "autolite task read job-queue --recursive --not-acquiring `autolite system list -1`"' ... [WIP]
+```
+2. Child tasks choose from released systems:
+```
+... task create Nth-job ... --command './Nth-job-exe "autolite task read job-queue --recursive --not-acquiring `autolite system list -1 | xargs`"' ... [WIP]
+```
 
 
 

@@ -27,7 +27,7 @@ autolite task create 1st-daily --inherit Daily-Regression --command "./1st-daily
 autolite task create 2nd-daily --inherit Daily-Regression --command "./2nd-daily-exe"
 ```
 * `--inherit` **\[WIP\]** specifies the name of the parent task, set the parentage and copies parent's attributes.
-* `--command` overrides parent's command with specific task command. Every autolite `<exe>` receives the task's name as named arg `task=<name>`, added to args specified by user. This `<exe>` needs initally to: `autolite task <name> acquire <system>` **\[WIP\]**, so other tasks won't interrupt. Reaource shall be released on task end.
+* `--command` overrides parent's command with specific task command. Every autolite `<exe>` receives the task's name as env var AUTOLITE_TASK_NAME. This `<exe>` needs initally to: `autolite task <name> acquire <system>` **\[WIP\]**, so other tasks won't interrupt. Reaource shall be released on task end.
 
 _________________________________________________________
 
@@ -56,7 +56,7 @@ autolite task create 2nd-job --inherit job-queue --command "./2nd-job-exe" --onc
 ...
 ```
 * `--inherit` **\[WIP\]** specifies the name of the parent task, set the parentage and copies parent's attributes.
-* `--command` overrides parent's command with specific task command. Every autolite `<exe>` receives the task's name as named arg `task=<name>`, added to args specified by user. This `<exe>` needs initally to: `autolite task <name> acquire <system>` **\[WIP\]**, so other tasks won't interrupt. Reaource shall be released on task end.
+* `--command` overrides parent's command with specific task command. Every autolite `<exe>` receives the task's name as env var AUTOLITE_TASK_NAME. This `<exe>` needs initally to: `autolite task <name> acquire <system>` **\[WIP\]**, so other tasks won't interrupt. Resource shall be released on task end.
 * `--once` **\[WIP\]** is set so this task would run only if it never ran before (LAST is empty).
 
 ### 3. Enhancement for System Pool

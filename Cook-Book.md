@@ -9,7 +9,7 @@ _________________________________________________________
 
 # 1. Daily Regression (In Design)
 
-In daily regression we have a set of tests running regularly every day. As an automation driver, autolite is ignorant to what the test coverage is; rather, it manages the triggering of the tests and their resources. Assuming the entire system list serve as pool, the system names shall be used as the acquired resources. A Parent Task is defined for all Daily tasks, providing master enabler.
+In daily regression we have a set of tests running regularly every day. As an automation driver, autolite is ignorant to what the test coverage is; it only manages the triggering of the tests and their resources. Assuming the entire system list serve as pool, the system names shall be used as the acquired resources. A Parent Task is defined for all Daily tasks, providing master enabler.
 
 ## CLI
 

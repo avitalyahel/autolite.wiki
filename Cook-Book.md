@@ -9,7 +9,7 @@ _________________________________________________________
 
 # 1. Daily Regression (In Design)
 
-In daily regression we have a set of tests running regularly every day. As an automation driver, autolite is ignorant to what the test coverage is; it only manages the triggering of the tests and their resources. Assuming the entire system list serve as pool, the system names shall be used as the acquired resources. A Parent Task is defined for all Daily tasks, providing master enabler.
+In daily regression we have a set of tests running regularly every day. As an automation driver, autolite is ignorant to what the test coverage is; it merely manages the triggering of the test runs and their resources. Assuming the entire system list serve as pool, the system names shall be used as the acquired resources. A Parent Task is defined for all Daily tasks, providing master enabler and, each daily job is a child task.
 
 ## CLI
 
@@ -29,7 +29,7 @@ autolite task create 1st-daily --inherit Daily-Regression --command "./1st-daily
 autolite task create 2nd-daily --inherit Daily-Regression --command "./2nd-daily-exe"
 ```
 * `--inherit` **\[WIP\]** specifies the name of the parent task, set the parentage and copies parent's attributes.
-* `--command` overrides parent's command with specific task command. Every autolite `<exe>` receives the task's name as env var AUTOLITE_TASK_NAME. This `<exe>` needs initally to: `autolite task <name> acquire <system>` **\[WIP\]**, so other tasks won't interrupt. Reaource shall be released on task end.
+* `--command` overrides parent's command with specific task command. Every autolite `<exe>` receives the task's name as env var AUTOLITE_TASK_NAME. This `<exe>` needs initally to: `autolite task set <name> resource <system>` **\[WIP\]**, so other tasks won't interrupt. Resource shall be released at end of run.
 
 _________________________________________________________
 
@@ -45,7 +45,7 @@ For example, creating continuous queue of jobs on a system:
 
 ```
 autolite task create job-queue --continuous \
-    --condition '-z `autolite task read job-queue --recursive | grep resource:<system>`' \
+    --condition '-z `autolite task read job-queue --recursive | grep resources:<system>`' \
     --command "./daily-setup"
 ```
 * `--continuous` is set so this task would run every minute.
@@ -60,7 +60,7 @@ autolite task create 2nd-job --inherit job-queue --command "./2nd-job-exe" --onc
 ...
 ```
 * `--inherit` **\[WIP\]** specifies the name of the parent task, set the parentage and copies parent's attributes.
-* `--command` overrides parent's command with specific task command. Every autolite `<exe>` receives the task's name as env var AUTOLITE_TASK_NAME. This `<exe>` needs initally to: `autolite task <name> acquire <system>` **\[WIP\]**, so other tasks won't interrupt. Resource shall be released on task end.
+* `--command` overrides parent's command with specific task command. Every autolite `<exe>` receives the task's name as env var AUTOLITE_TASK_NAME. This `<exe>` needs initally to: `autolite task set <name> resource <system>` **\[WIP\]**, so other tasks won't interrupt. Resource shall be released at end of run.
 * `--once` **\[WIP\]** is set so this task would run only if it never ran before (LAST is empty).
 
 ### 3. Enhancement for System Pool
@@ -71,11 +71,11 @@ Many cases require paralleling the queue to gain speed (sometimes refereed as "H
 ```
 ... task create job-queue \
     --condition '-n "autolite task read job-queue --recursive --not-holding `autolite system list -1 | xargs`"' 
-... [WIP]
+...
 ```
 2. Child tasks choose from released systems:
 ```
 ... task create Nth-job ... \
     --command './Nth-job-exe "autolite task read job-queue --recursive --not-holding `autolite system list -1 | xargs`"'
-... [WIP]
+...
 ```

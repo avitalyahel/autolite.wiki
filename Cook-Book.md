@@ -16,7 +16,7 @@ In daily regression we have a set of tests running regularly every day. As an au
 ### 1. Parent Task
 ```
 autolite task create Daily-Regression --daily \
-    --condition '-n "autolite task read Daily-Regression --recursive --not-acquiring `autolite system list -1 | xargs`"' \
+    --condition '-n "autolite task read Daily-Regression --recursive --not-holding `autolite system list -1 | xargs`"' \
     --command "./daily-setup"
 ```
 * `--daily ` is set so this task would run every midnight.
@@ -70,12 +70,12 @@ Many cases require paralleling the queue to gain speed (sometimes refereed as "H
 1. Parent task defines it's condition in regard to listed systems:
 ```
 ... task create job-queue \
-    --condition '-n "autolite task read job-queue --recursive --not-acquiring `autolite system list -1 | xargs`"' 
+    --condition '-n "autolite task read job-queue --recursive --not-holding `autolite system list -1 | xargs`"' 
 ... [WIP]
 ```
 2. Child tasks choose from released systems:
 ```
 ... task create Nth-job ... \
-    --command './Nth-job-exe "autolite task read job-queue --recursive --not-acquiring `autolite system list -1 | xargs`"'
+    --command './Nth-job-exe "autolite task read job-queue --recursive --not-holding `autolite system list -1 | xargs`"'
 ... [WIP]
 ```

@@ -46,7 +46,7 @@ For example, creating continuous queue of jobs on a system:
 ```
 autolite task create job-queue --continuous \
     --condition '-z `autolite task read job-queue --recursive | grep resources:<system>`' \
-    --command "./daily-setup"
+    --command "./setup"
 ```
 * `--continuous` is set so this task would run every minute.
 * `--condition` is set to non-acquired system, which will subsequently be inherited by the child-tasks.

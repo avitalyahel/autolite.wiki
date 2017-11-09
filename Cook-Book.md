@@ -9,7 +9,7 @@ _________________________________________________________
 
 # 1. Daily Regression (In Design)
 
-In daily regression we have a set of tests running regularly every day. As an automation driver, autolite is ignorant to what the test coverage is; it merely manages the triggering of the test runs and their resources. Assuming the entire system list serve as pool, the system names shall be used as the acquired resources. A Parent Task is defined for all Daily tasks, providing master enabler and, each daily job is a child task.
+In daily regression we have a set of tests running regularly every day. As an automation driver, **autolite** is ignorant to what the test coverage is; it merely manages the triggering of the test runs and their resources. Assuming the entire system list serve as pool, the system names shall be used as the acquired resources. A Parent Task is defined for all Daily tasks, providing master enabler and, each daily job is a child task.
 
 ## CLI
 
@@ -35,7 +35,7 @@ _________________________________________________________
 
 # 2. Job Queue (In Design)
 
-A job queue is a list of tasks, executed once in the order submitted. The design with `autolite` is to have a main parent task which specify the schedule and system pool. All "jobs" shall be child-tasks inheriting schedule and conditions from the parent, executing specified command only once. Child tasks shall acquire a logical resource for locking.
+A job queue is a list of tasks, executed once in the order submitted. The design with **autolite** is to have a main parent task which specify the schedule and system pool. All "jobs" shall be child-tasks inheriting schedule and conditions from the parent, executing specified command only once. Child tasks shall acquire a logical resource for locking.
 
 ## CLI
 

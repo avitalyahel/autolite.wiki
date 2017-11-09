@@ -21,7 +21,7 @@ autolite task create Daily-Regression --daily \
 ```
 * `--daily ` is set so this task would run every midnight.
 * `--condition` is set to non-acquired systems, which will subsequently be inherited by the child-tasks.
-* `--command` is defined to perform initial setup (_e.g._, get latest release).
+* `--command` is defined to perform initial setup (_e.g._, get latest build).
 
 ### 2. Child Tasks
 ```

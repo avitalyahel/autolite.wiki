@@ -29,7 +29,7 @@ autolite task create 1st-daily --inherit Daily-Regression --command "./1st-daily
 autolite task create 2nd-daily --inherit Daily-Regression --command "./2nd-daily-exe"
 ```
 * `--inherit` **\[WIP\]** specifies the name of the parent task, set the parentage and copies parent's attributes.
-* `--command` overrides parent's command with specific task command. Every autolite `<exe>` receives the task's name as env var AUTOLITE_TASK_NAME. This `<exe>` needs initally to: `autolite task set <name> resource <system>` **\[WIP\]**, so other tasks won't interrupt. Resource shall be released at end of run.
+* `--command` overrides parent's command with specific task command. Every autolite `<exe>` receives the task's name as env var AUTOLITE_TASK_NAME. This `<exe>` needs initally to: `autolite task set <name> resource <system>`, so other tasks won't interrupt. Resource shall be released at end of run.
 
 _________________________________________________________
 
@@ -50,7 +50,7 @@ autolite task create job-queue --continuous \
 ```
 * `--continuous` is set so this task would run every minute.
 * `--condition` is set to non-acquired system, which will subsequently be inherited by the child-tasks.
-* `--command` is defined to run every time there is available system, and perform daily setup (_e.g._, pull latest from git).
+* `--command` is defined to run every time there is available system, and perform setup (_e.g._, daily pull of latest build).
 
 ### 2. for each Job: 
 
@@ -60,8 +60,8 @@ autolite task create 2nd-job --inherit job-queue --command "./2nd-job-exe" --onc
 ...
 ```
 * `--inherit` **\[WIP\]** specifies the name of the parent task, set the parentage and copies parent's attributes.
-* `--command` overrides parent's command with specific task command. Every autolite `<exe>` receives the task's name as env var AUTOLITE_TASK_NAME. This `<exe>` needs initally to: `autolite task set <name> resource <system>` **\[WIP\]**, so other tasks won't interrupt. Resource shall be released at end of run.
-* `--once` **\[WIP\]** is set so this task would run only if it never ran before (LAST is empty).
+* `--command` overrides parent's command with specific task command. Every autolite `<exe>` receives the task's name as env var AUTOLITE_TASK_NAME. This `<exe>` needs initally to: `autolite task set <name> resource <system>`, so other tasks won't interrupt. Resource shall be released at end of run.
+* `--once` is set so this task would run only if it never ran before (LAST is empty).
 
 ### 3. Enhancement for System Pool
 

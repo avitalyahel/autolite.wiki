@@ -2,8 +2,8 @@
 
 This page contains example implementations of `autolite`.
 
-1. [[Daily Regression|#-1.-Daily-Regression]]
-2. [[Job Queue|#-2.-Job-Queue)]]
+1. [Daily Regression](#-1.-Daily-Regression)
+2. [Job Queue](#-2.-Job-Queue)
 
 _________________________________________________________
 

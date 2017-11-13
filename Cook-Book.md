@@ -2,12 +2,12 @@
 
 This page contains example implementations of `autolite`.
 
-1. [Daily Regression](#-1.-Daily-Regression-(In-Design))
-2. [Job Queue](#-2.-Job-Queue-(In-Design))
+1. [Daily Regression](#-1.-Daily-Regression)
+2. [Job Queue](#-2.-Job-Queue)
 
 _________________________________________________________
 
-# 1. Daily Regression (In Design)
+# 1. Daily Regression
 
 In daily regression we have a set of tests running regularly every day. As an automation driver, **autolite** is ignorant to what the test coverage is; it merely manages the triggering of the test runs and their resources. Assuming the entire system list serve as pool, the system names shall be used as the acquired resources. A Parent Task is defined for all Daily tasks, providing master enabler and, each daily job is a child task.
 
@@ -33,7 +33,7 @@ autolite task create 2nd-daily --inherit Daily-Regression --command "./2nd-daily
 
 _________________________________________________________
 
-# 2. Job Queue (In Design)
+# 2. Job Queue
 
 A job queue is a list of tasks, executed once in the order submitted. The design with **autolite** is to have a main parent task which specify the schedule and system pool. All "jobs" shall be child-tasks inheriting schedule and conditions from the parent, executing specified command only once. Child tasks shall acquire a logical resource for locking.
 

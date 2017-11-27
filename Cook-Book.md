@@ -44,8 +44,8 @@ For example, creating continuous queue of jobs on a system:
 ### 1. Parent Task: 
 
 ```
-autolite task create job-queue --continuous \
-    --condition '[ -z `autolite task read job-queue --recursive | grep resources:<system>` ]' \
+autolite task create queue --continuous \
+    --condition 'if [ -z `autolite task list queue -r --holding <system> | wc -l` -gt 1 ] ; then exit 1 ; fi' \
     --command "./setup"
 ```
 * `--continuous` is set so this task would run every minute.
@@ -55,8 +55,8 @@ autolite task create job-queue --continuous \
 ### 2. for each Job: 
 
 ```
-autolite task create 1st-job --inherit job-queue --command "./1st-job-exe" --once
-autolite task create 2nd-job --inherit job-queue --command "./2nd-job-exe" --once
+autolite task create 1st-job --inherit queue --command "./1st-job-exe" --once
+autolite task create 2nd-job --inherit queue --command "./2nd-job-exe" --once
 ...
 ```
 * `--inherit` specifies the name of the parent task, set the parentage and copies parent's attributes.
@@ -69,13 +69,13 @@ Many cases require paralleling the queue to gain speed (sometimes refereed as "H
 
 1. Parent task defines it's condition in regard to listed systems:
 ```
-... task create job-queue \
-    --condition '[ -n "autolite task read job-queue --recursive --not-holding `autolite system list -1 | xargs`" ]' 
+... task create queue \
+    --condition 'if [ -z `autolite task list queue -r --not-holding $(autolite system list -1) | wc -l` -lt 2 ] ; then exit 1 ; fi' 
 ...
 ```
 2. Child tasks choose from released systems:
 ```
 ... task create Nth-job ... \
-    --command './Nth-job-exe "autolite task read job-queue --recursive --not-holding `autolite system list -1 | xargs`"'
+    --command './Nth-job-exe "autolite task read job-queue --recursive --not-holding `autolite system list -1`"'
 ...
 ```
